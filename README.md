@@ -34,6 +34,12 @@
 - **Storage:** Cloudinary for image uploads
 - **Deployment:** Vercel
 
+## Pipeline
+
+Pull requests and merges to `main` call the [Sirius](https://github.com/jasrmg/Sirius) workflows. A pull request builds the Docker image and tests it as dev. A merge to `main` builds it and tests it as qat. The tests are Playwright end-to-end tests that run against the built container with placeholder Firebase values, so they need no secrets. Images are published to `ghcr.io/jasrmg/flowtify`, and a `vX.Y.Z` tag is added when the version changes.
+
+The pipeline does not deploy the image. Vercel serves the live site and builds Next.js from source through its own Git integration. The container that the tests ran against and the Vercel build are two separate builds of the same commit.
+
 ## Author
 
 - **jasrmg** – Sole developer of Flowtify
