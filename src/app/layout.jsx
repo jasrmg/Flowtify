@@ -22,6 +22,7 @@ export const metadata = {
 };
 
 import RouteLoader from "@/components/RouteLoader/RouteLoader";
+import EnvironmentRibbon from "@/components/EnvironmentRibbon/EnvironmentRibbon";
 
 export default function RootLayout({ children }) {
   return (
@@ -34,6 +35,7 @@ export default function RootLayout({ children }) {
           <RouteLoader />
           {children}
         </AuthProvider>
+        <EnvironmentRibbon />
       </body>
     </html>
   );

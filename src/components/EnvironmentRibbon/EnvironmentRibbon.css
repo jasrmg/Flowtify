@@ -1,0 +1,35 @@
+/* corner ribbon that names the environment and never takes clicks */
+.env-ribbon {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 112px;
+  height: 112px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+
+.env-ribbon-label {
+  position: absolute;
+  bottom: 16px;
+  right: -36px;
+  width: 150px;
+  transform: rotate(-45deg);
+  color: #fff;
+  text-align: center;
+  font: 700 12px/26px sans-serif;
+  letter-spacing: 0.14em;
+}
+
+.env-ribbon-dev {
+  background: #0c4a6e;
+}
+
+.env-ribbon-qat {
+  background: #92400e;
+}
+
+.env-ribbon-uat {
+  background: #5b21b6;
+}
