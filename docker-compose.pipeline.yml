@@ -1,0 +1,8 @@
+# starts the image Sirius already built. no .env file and no Firebase key.
+services:
+  web:
+    image: ${IMAGE}
+    ports:
+      - "3000:3000"
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-dev}
