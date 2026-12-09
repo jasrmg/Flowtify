@@ -1,0 +1,19 @@
+# deletes old flowtify images and keeps the 10 newest
+
+name: Prune images
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 3 * * 0"
+
+permissions:
+  packages: write
+
+jobs:
+  prune:
+    name: Prune
+    uses: jasrmg/Sirius/.github/workflows/pipeline-prune.yml@489558c2dbff5e8bcf3e6cc91ef8fef6c60921d9
+    with:
+      image_name: flowtify
+      keep: 10
