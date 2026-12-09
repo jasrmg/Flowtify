@@ -14,7 +14,7 @@ permissions:
 jobs:
   validate:
     name: Validate
-    uses: jasrmg/Sirius/.github/workflows/pipeline-validation.yml@b22db7631c8c21fcc65a3ff84310904513eacc90
+    uses: jasrmg/Sirius/.github/workflows/pipeline-validation.yml@489558c2dbff5e8bcf3e6cc91ef8fef6c60921d9
     with:
       image_name: flowtify
       environment: dev
