@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="pipeline-title pipeline-desc">
+  <title id="pipeline-title">Flowtify pipeline</title>
+  <desc id="pipeline-desc">A pull request builds and tests the image. A merge to main builds and tests it again, then deploys the source to Vercel and tags the version.</desc>
+  <rect width="1000" height="520" fill="#101114"/>
+
+  <text x="56" y="78" fill="#f4f1ea" font-family="Georgia, 'Palatino Linotype', Palatino, serif" font-size="48">Pipeline</text>
+  <text x="58" y="108" fill="#9a9ba3" font-family="Segoe UI, system-ui, sans-serif" font-size="16">Sirius workflows, called from this repo.</text>
+  <text x="56" y="140" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="2.2">PULL REQUEST</text>
+  <rect x="56" y="160" width="170" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="141" y="188" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Pull request</text>
+  <text x="141" y="208" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">targets main</text>
+  <line x1="226" y1="194" x2="258" y2="194" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="258,190 266,194 258,198" fill="#d7d8de"/>
+  <rect x="266" y="160" width="190" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="361" y="188" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Build image</text>
+  <text x="361" y="208" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">pr tag, pushed to ghcr</text>
+  <line x1="456" y1="194" x2="488" y2="194" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="488,190 496,194 488,198" fill="#d7d8de"/>
+  <rect x="496" y="160" width="190" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="591" y="188" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Test as dev</text>
+  <text x="591" y="208" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">Playwright on the image</text>
+  <line x1="686" y1="194" x2="718" y2="194" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="718,190 726,194 718,198" fill="#d7d8de"/>
+  <rect x="726" y="160" width="220" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="836" y="188" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Pipeline result</text>
+  <text x="836" y="208" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">required to merge</text>
+  <text x="56" y="276" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="2.2">MERGE TO MAIN</text>
+  <rect x="56" y="296" width="190" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="151" y="324" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Calculate version</text>
+  <text x="151" y="344" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">from commit messages</text>
+  <line x1="246" y1="330" x2="278" y2="330" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="278,326 286,330 278,334" fill="#d7d8de"/>
+  <rect x="286" y="296" width="190" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="381" y="324" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Build image</text>
+  <text x="381" y="344" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">build tag, pushed to ghcr</text>
+  <line x1="476" y1="330" x2="508" y2="330" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="508,326 516,330 508,334" fill="#d7d8de"/>
+  <rect x="516" y="296" width="170" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="601" y="324" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Test as qat</text>
+  <text x="601" y="344" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">Playwright on the image</text>
+  <line x1="686" y1="330" x2="718" y2="330" stroke="#e08a5a"/>
+  <polygon points="718,326 726,330 718,334" fill="#e08a5a"/>
+  <rect x="726" y="296" width="220" height="84" rx="8" fill="#16181d" stroke="#e08a5a" stroke-width="1.5"/>
+  <text x="836" y="324" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Deploy to Vercel</text>
+  <text x="836" y="344" text-anchor="middle" fill="#e08a5a" font-family="Consolas, ui-monospace, monospace" font-size="12">builds Next.js from source</text>
+  <text x="836" y="360" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">does not run the image</text>
+  <path d="M601 364 V430 H718" fill="none" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="718,426 726,430 718,434" fill="#d7d8de"/>
+  <rect x="726" y="396" width="220" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="836" y="424" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Tag vX.Y.Z</text>
+  <text x="836" y="444" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">when the version changes</text>
+  <text x="56" y="412" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="2.2">WEEKLY</text>
+  <rect x="56" y="432" width="190" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="151" y="460" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Prune images</text>
+  <text x="151" y="480" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">keeps the 10 newest</text>
+</svg>

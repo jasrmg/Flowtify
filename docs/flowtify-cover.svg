@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">Flowtify</title>
+  <desc id="cover-desc">How a flood report moves from pending to resolved, and where the app keeps its data.</desc>
+  <rect width="960" height="640" fill="#101114"/>
+
+  <text x="56" y="78" fill="#f4f1ea" font-family="Georgia, 'Palatino Linotype', Palatino, serif" font-size="64">Flowtify</text>
+  <text x="58" y="108" fill="#9a9ba3" font-family="Segoe UI, system-ui, sans-serif" font-size="16">Community-based flood monitoring.</text>
+  <text x="56" y="176" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="2.2">REPORT STATUS</text>
+  <rect x="56" y="196" width="200" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="156" y="224" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Pending</text>
+  <text x="156" y="244" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">resident files it</text>
+  <line x1="256" y1="230" x2="288" y2="230" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="288,226 296,230 288,234" fill="#d7d8de"/>
+  <rect x="296" y="196" width="200" height="68" rx="8" fill="#16181d" stroke="#e08a5a" stroke-width="1.5"/>
+  <text x="396" y="224" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Verified</text>
+  <text x="396" y="244" text-anchor="middle" fill="#e08a5a" font-family="Consolas, ui-monospace, monospace" font-size="12">admin approves or files</text>
+  <line x1="496" y1="230" x2="528" y2="230" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="528,226 536,230 528,234" fill="#d7d8de"/>
+  <rect x="536" y="196" width="220" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="646" y="224" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Resolved</text>
+  <text x="646" y="244" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">admin, reporter notified</text>
+  <rect x="296" y="300" width="200" height="52" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="396" y="322" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Rejected</text>
+  <text x="396" y="342" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">admin declines</text>
+  <path d="M156 264 V326 H288" fill="none" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="288,322 296,326 288,330" fill="#d7d8de"/>
+  <text x="56" y="412" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="2.2">WHERE DATA LIVES</text>
+  <rect x="56" y="432" width="200" height="168" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="156" y="460" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Next.js app</text>
+  <text x="156" y="480" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">hosted on Vercel</text>
+  <rect x="296" y="432" width="300" height="48" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="446" y="453" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Firebase</text>
+  <text x="446" y="473" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">accounts, reports, alerts</text>
+  <line x1="256" y1="456" x2="288" y2="456" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="288,452 296,456 288,460" fill="#d7d8de"/>
+  <rect x="296" y="492" width="300" height="48" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="446" y="513" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Cloudinary</text>
+  <text x="446" y="533" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">report photos</text>
+  <line x1="256" y1="516" x2="288" y2="516" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="288,512 296,516 288,520" fill="#d7d8de"/>
+  <rect x="296" y="552" width="300" height="48" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="446" y="573" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">OpenWeather</text>
+  <text x="446" y="593" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">weather in the sidebar</text>
+  <line x1="256" y1="576" x2="288" y2="576" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="288,572 296,576 288,580" fill="#d7d8de"/>
+</svg>
