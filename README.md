@@ -38,7 +38,7 @@
 
 Pull requests and merges to `main` call the [Sirius](https://github.com/jasrmg/Sirius) workflows. A pull request builds the Docker image and tests it as dev. A merge to `main` builds it and tests it as qat. The tests are Playwright end-to-end tests that run against the built container with placeholder Firebase values, so they need no secrets. Images are published to `ghcr.io/jasrmg/flowtify`, and a `vX.Y.Z` tag is added when the version changes. A weekly job deletes old images and keeps the 10 newest.
 
-The pipeline does not deploy the image. After the image builds and its tests pass on a push to `main`, the CI workflow runs the Vercel CLI, which builds Next.js from source for that commit and deploys it to production. Pull requests never deploy. The Vercel token, org ID, and project ID are secrets in the `production` GitHub Environment. The container that the tests ran against and the Vercel build are two separate builds of the same commit.
+The pipeline does not deploy the image. After the image builds and its tests pass on a push to `main`, the CI workflow runs the Vercel CLI, which builds Next.js from source for that commit and deploys it to production. Pull requests never deploy. `vercel.json` turns off Vercel's own Git deploys, so this workflow is the only path to production. The Vercel token, org ID, and project ID are secrets in the `production` GitHub Environment. The container that the tests ran against and the Vercel build are two separate builds of the same commit.
 
 ## Author
 
