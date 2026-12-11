@@ -14,9 +14,11 @@ permissions:
 jobs:
   validate:
     name: Validate
-    uses: jasrmg/Sirius/.github/workflows/pipeline-validation.yml@1ab206c20069d3b0b3caa56e38d45bfff1b47767 # v1.0.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-validation.yml@682347186fe066a1226e8680dbd7b0a067dc8cc7 # v1.1.0
     with:
       image_name: flowtify
       environment: dev
+      lint_command: npm ci && npm run lint
+      scan_image: true
       test_command: bash scripts/pipeline-test.sh
       run_deploy: false
