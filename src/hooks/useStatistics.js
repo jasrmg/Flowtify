@@ -6,7 +6,7 @@ import {
   onSnapshot,
   getDocs,
 } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { getDb } from "../lib/firebase";
 
 export const useStatistics = () => {
   const [stats, setStats] = useState({
@@ -36,7 +36,7 @@ export const useStatistics = () => {
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
     // Subscribe to reports collection
-    const reportsQuery = query(collection(db, "reports"));
+    const reportsQuery = query(collection(getDb(), "reports"));
     const unsubscribeReports = onSnapshot(
       reportsQuery,
       (snapshot) => {
@@ -90,7 +90,7 @@ export const useStatistics = () => {
     );
 
     // Subscribe to users collection
-    const usersQuery = query(collection(db, "users"));
+    const usersQuery = query(collection(getDb(), "users"));
     const unsubscribeUsers = onSnapshot(
       usersQuery,
       (snapshot) => {
@@ -104,7 +104,7 @@ export const useStatistics = () => {
 
     // Subscribe to alerts collection
     const alertsQuery = query(
-      collection(db, "alerts"),
+      collection(getDb(), "alerts"),
       where("isActive", "==", true)
     );
     const unsubscribeAlerts = onSnapshot(

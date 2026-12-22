@@ -20,7 +20,7 @@ import {
   deleteDoc,
   Timestamp,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 
 export const useReports = (statusFilter = "pending") => {
   const [reports, setReports] = useState([]);
@@ -37,12 +37,12 @@ export const useReports = (statusFilter = "pending") => {
         let reportsQuery;
         if (statusFilter === "all") {
           reportsQuery = query(
-            collection(db, "reports"),
+            collection(getDb(), "reports"),
             orderBy("createdAt", "desc")
           );
         } else {
           reportsQuery = query(
-            collection(db, "reports"),
+            collection(getDb(), "reports"),
             where("status", "==", statusFilter),
             orderBy("createdAt", "desc")
           );
@@ -87,7 +87,7 @@ export const useReports = (statusFilter = "pending") => {
         ? formatLocation(reportToApprove.location)
         : "Unknown location";
 
-      const reportRef = doc(db, "reports", reportId);
+      const reportRef = doc(getDb(), "reports", reportId);
       await updateDoc(reportRef, {
         status: "verified",
         verifiedAt: Timestamp.now(),
@@ -133,7 +133,7 @@ export const useReports = (statusFilter = "pending") => {
         ? formatLocation(reportToReject.location)
         : "Unknown location";
 
-      const reportRef = doc(db, "reports", reportId);
+      const reportRef = doc(getDb(), "reports", reportId);
       await updateDoc(reportRef, {
         status: "rejected",
         rejectedAt: Timestamp.now(),
@@ -173,7 +173,7 @@ export const useReports = (statusFilter = "pending") => {
         ? formatLocation(reportToDelete.location)
         : "Unknown location";
 
-      await deleteDoc(doc(db, "reports", reportId));
+      await deleteDoc(doc(getDb(), "reports", reportId));
 
       // Log the action
       await logReportDeletion(reportId, reportLocation, adminId, adminRole);
@@ -194,7 +194,7 @@ export const useReports = (statusFilter = "pending") => {
         ? formatLocation(reportToResolve.location)
         : "Unknown location";
 
-      const reportRef = doc(db, "reports", reportId);
+      const reportRef = doc(getDb(), "reports", reportId);
       await updateDoc(reportRef, {
         status: "resolved",
         resolvedAt: Timestamp.now(),

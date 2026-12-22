@@ -1,5 +1,5 @@
 import { collection, addDoc, Timestamp } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { getDb } from "../lib/firebase";
 
 /**
  * Log an action to the systemLogs collection
@@ -22,7 +22,7 @@ export const logSystemAction = async (logData) => {
       userRole,
     } = logData;
 
-    await addDoc(collection(db, "systemLogs"), {
+    await addDoc(collection(getDb(), "systemLogs"), {
       action,
       description,
       targetCollection,

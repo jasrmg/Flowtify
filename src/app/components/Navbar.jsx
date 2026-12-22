@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useAuth } from "@/contexts/AuthContext";
 import { doc, updateDoc } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 
 import { useNotifications } from "@/hooks/useNotifications";
 import ViewProfileModal from "@/app/components/Modals/ViewProfileModal";
@@ -244,7 +244,7 @@ export const Navbar = ({ onSearch, isAdmin = false }) => {
       }
 
       // Update Firestore
-      const userRef = doc(db, "users", currentUser.uid);
+      const userRef = doc(getDb(), "users", currentUser.uid);
       await updateDoc(userRef, {
         firstName,
         lastName,

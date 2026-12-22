@@ -16,7 +16,7 @@ import {
   doc,
   Timestamp,
 } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { getDb } from "../lib/firebase";
 
 export function useEmergencyHotlines(activeOnly = true) {
   const [hotlines, setHotlines] = useState([]);
@@ -27,13 +27,13 @@ export function useEmergencyHotlines(activeOnly = true) {
     let hotlinesQuery;
     if (activeOnly) {
       hotlinesQuery = query(
-        collection(db, "emergencyHotlines"),
+        collection(getDb(), "emergencyHotlines"),
         where("isActive", "==", true),
         orderBy("createdAt", "desc")
       );
     } else {
       hotlinesQuery = query(
-        collection(db, "emergencyHotlines"),
+        collection(getDb(), "emergencyHotlines"),
         orderBy("createdAt", "desc")
       );
     }
@@ -72,7 +72,7 @@ export function useEmergencyHotlines(activeOnly = true) {
       };
 
       const docRef = await addDoc(
-        collection(db, "emergencyHotlines"),
+        collection(getDb(), "emergencyHotlines"),
         newHotline
       );
 
@@ -99,7 +99,7 @@ export function useEmergencyHotlines(activeOnly = true) {
     userRole = "admin"
   ) => {
     try {
-      const hotlineRef = doc(db, "emergencyHotlines", hotlineId);
+      const hotlineRef = doc(getDb(), "emergencyHotlines", hotlineId);
       await updateDoc(hotlineRef, {
         agencyName: hotlineData.agencyName,
         contactNumber: hotlineData.contactNumber,
@@ -132,7 +132,7 @@ export function useEmergencyHotlines(activeOnly = true) {
         ? hotlineToDeactivate.agencyName
         : "Unknown hotline";
 
-      const hotlineRef = doc(db, "emergencyHotlines", hotlineId);
+      const hotlineRef = doc(getDb(), "emergencyHotlines", hotlineId);
       await updateDoc(hotlineRef, {
         isActive: false,
         deactivatedAt: Timestamp.now(),

@@ -6,7 +6,7 @@ import {
   limit,
   onSnapshot,
 } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { getDb } from "../lib/firebase";
 
 export const useSystemLogs = (limitCount = 50) => {
   const [logs, setLogs] = useState([]);
@@ -17,7 +17,7 @@ export const useSystemLogs = (limitCount = 50) => {
     setLoading(true);
 
     const logsQuery = query(
-      collection(db, "systemLogs"),
+      collection(getDb(), "systemLogs"),
       orderBy("timestamp", "desc"),
       limit(limitCount)
     );

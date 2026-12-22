@@ -4,6 +4,7 @@ import { useAlerts } from "@/hooks/useAlerts";
 import { useEmergencyHotlines } from "@/hooks/useEmergencyHotlines";
 
 import { getAlertClass, formatAlertTime } from "@/utils/alertHelpers";
+import { clientConfig } from "@/lib/publicConfig";
 
 import "./RightSidebar.css";
 
@@ -65,7 +66,7 @@ export const RightSidebar = () => {
   useEffect(() => {
     const fetchWeather = async (latitude, longitude) => {
       try {
-        const API_KEY = process.env.NEXT_PUBLIC_OPENWEATHER_API_KEY;
+        const API_KEY = clientConfig().openWeatherApiKey;
 
         if (!API_KEY) {
           throw new Error("API key not configured");

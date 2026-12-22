@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { doc, getDoc } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 
 /**
  * Hook for fetching a single user by their UID
@@ -24,7 +24,7 @@ export function useUser(userId) {
       setError(null);
 
       try {
-        const userDoc = await getDoc(doc(db, "users", userId));
+        const userDoc = await getDoc(doc(getDb(), "users", userId));
 
         if (userDoc.exists()) {
           setUser({

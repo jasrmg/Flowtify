@@ -11,7 +11,7 @@ import {
   doc,
   getDoc,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 
 // Haversine formula to calculate distance between two coordinates
 const calculateDistance = (lat1, lon1, lat2, lon2) => {
@@ -61,7 +61,7 @@ export const useFeedReports = (
 
         // Build query for unresolved reports OR resolved within 24 hours
         let reportsQuery = query(
-          collection(db, "reports"),
+          collection(getDb(), "reports"),
           where("status", "in", ["verified", "resolved"]),
           orderBy("createdAt", "desc"),
           limit(pageSize)
@@ -70,7 +70,7 @@ export const useFeedReports = (
         // If not initial load, start after last document
         if (!isInitial && lastDoc) {
           reportsQuery = query(
-            collection(db, "reports"),
+            collection(getDb(), "reports"),
             where("status", "in", ["verified", "resolved"]),
             orderBy("createdAt", "desc"),
             startAfter(lastDoc),
@@ -116,7 +116,7 @@ export const useFeedReports = (
         await Promise.all(
           userIds.map(async (userId) => {
             try {
-              const userDoc = await getDoc(doc(db, "users", userId));
+              const userDoc = await getDoc(doc(getDb(), "users", userId));
               if (userDoc.exists()) {
                 const userData = userDoc.data();
                 usersData[

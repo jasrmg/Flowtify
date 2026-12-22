@@ -1,3 +1,5 @@
+import { clientConfig } from "@/lib/publicConfig";
+
 /**
  * Upload image to Cloudinary
  * @param {File} file - The image file to upload
@@ -13,10 +15,9 @@ export const uploadToCloudinary = async (
   try {
     const formData = new FormData();
     formData.append("file", file);
-    formData.append(
-      "upload_preset",
-      process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
-    );
+    const { cloudinaryUploadPreset, cloudinaryCloudName } = clientConfig();
+
+    formData.append("upload_preset", cloudinaryUploadPreset);
     formData.append("folder", folder);
 
     if (publicId) {
@@ -26,7 +27,7 @@ export const uploadToCloudinary = async (
     }
 
     const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
+      `https://api.cloudinary.com/v1_1/${cloudinaryCloudName}/image/upload`,
       {
         method: "POST",
         body: formData,

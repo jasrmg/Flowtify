@@ -13,7 +13,7 @@ import {
   serverTimestamp,
   Timestamp,
 } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { getDb } from "../lib/firebase";
 
 export function useAlerts(activeOnly = true) {
   const [alerts, setAlerts] = useState([]);
@@ -24,13 +24,13 @@ export function useAlerts(activeOnly = true) {
     let alertsQuery;
     if (activeOnly) {
       alertsQuery = query(
-        collection(db, "alerts"),
+        collection(getDb(), "alerts"),
         where("isActive", "==", true),
         orderBy("timestamp", "desc")
       );
     } else {
       alertsQuery = query(
-        collection(db, "alerts"),
+        collection(getDb(), "alerts"),
         orderBy("timestamp", "desc")
       );
     }
@@ -66,7 +66,7 @@ export function useAlerts(activeOnly = true) {
         isActive: true,
       };
 
-      const docRef = await addDoc(collection(db, "alerts"), newAlert);
+      const docRef = await addDoc(collection(getDb(), "alerts"), newAlert);
 
       // Log the action
       await logAlertCreation(docRef.id, alertData.title, userId, userRole);
@@ -87,7 +87,7 @@ export function useAlerts(activeOnly = true) {
         ? alertToDeactivate.title
         : "Unknown alert";
 
-      const alertRef = doc(db, "alerts", alertId);
+      const alertRef = doc(getDb(), "alerts", alertId);
       await updateDoc(alertRef, {
         isActive: false,
         deactivatedAt: Timestamp.now(),

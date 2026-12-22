@@ -1,4 +1,4 @@
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 import { doc, updateDoc, serverTimestamp, getDoc } from "firebase/firestore";
 import { createReportStatusNotification } from "./notificationHelpers";
 
@@ -102,7 +102,7 @@ export const getReporterName = (userId) => {
 // Approve a report
 export async function approveReport(reportId, adminId, adminRole) {
   try {
-    const reportRef = doc(db, "reports", reportId);
+    const reportRef = doc(getDb(), "reports", reportId);
 
     // First, get the report data to extract userId and location
     const reportSnap = await getDoc(reportRef);
@@ -146,7 +146,7 @@ export async function rejectReport(
   try {
     console.log("Rejecting report with reason:", rejectionReason); // Debug log
 
-    const reportRef = doc(db, "reports", reportId);
+    const reportRef = doc(getDb(), "reports", reportId);
 
     // First, get the report data to extract userId and location
     const reportSnap = await getDoc(reportRef);
