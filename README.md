@@ -47,7 +47,7 @@ cd Flowtify
 npm ci
 ```
 
-You need a Firebase project with email and password sign-in and a Firestore database, a Cloudinary cloud name with an unsigned upload preset, and an OpenWeather API key. Put your own values in `.env.local`. The file is gitignored.
+You need a Firebase project with email and password sign-in and a Firestore database, a Cloudinary cloud name with an unsigned upload preset, and an OpenWeather API key. Put your own values in `.env`. The file is gitignored. The server reads them on each request. The same names also work without the `NEXT_PUBLIC_` prefix.
 
 ```bash
 NEXT_PUBLIC_FIREBASE_API_KEY=
@@ -69,19 +69,19 @@ Open http://localhost:3000. Sign-up creates a resident. To make an admin, set `r
 
 ## Run with Docker
 
-The `NEXT_PUBLIC_*` values are baked in at build time, and `docker-compose.yml` passes them as build args. Compose reads `.env` by default, so point it at `.env.local`.
+The image does not contain the Firebase, Cloudinary, or OpenWeather values. `docker-compose.yml` passes `.env` into the running container.
 
 ```bash
-docker compose --env-file .env.local up --build
+docker compose up --build
 ```
 
-The image the pipeline builds uses placeholder values, so it serves the public pages but cannot sign anyone in.
+The image the pipeline builds has none of those values, so it serves the public pages but cannot sign anyone in. Set them on the host that runs the image.
 
 ## Pipeline
 
 [![The pull request and main pipelines](docs/flowtify-pipeline.svg)](docs/flowtify-pipeline.svg)
 
-Pull requests and merges to `main` call the [Sirius](https://github.com/jasrmg/Sirius) workflows, version 1.1.0. A pull request lints the project, builds the Docker image, scans it for high and critical vulnerabilities that have a fix, and tests it as dev. A merge to `main` does the same and tests it as qat. The tests are Playwright end-to-end tests that run against the built container with placeholder Firebase values, so they need no secrets. Images are published to `ghcr.io/jasrmg/flowtify`, and a `vX.Y.Z` tag is added when the version changes. A weekly job deletes old images and keeps the 10 newest.
+Pull requests and merges to `main` call the [Sirius](https://github.com/jasrmg/Sirius) workflows, version 1.1.0. A pull request lints the project, builds the Docker image, scans it for high and critical vulnerabilities that have a fix, and tests it as dev. A merge to `main` does the same and tests it as qat. The tests are Playwright end-to-end tests that run against the built container with no Firebase values, so they need no secrets. Images are published to `ghcr.io/jasrmg/flowtify`, and a `vX.Y.Z` tag is added when the version changes. A weekly job deletes old images and keeps the 10 newest.
 
 The pipeline does not deploy the image. After the image builds and its tests pass on a push to `main`, the CI workflow runs the Vercel CLI, which builds Next.js from source for that commit and deploys it to production. Pull requests never deploy. `vercel.json` turns off Vercel's own Git deploys, so this workflow is the only path to production. The Vercel token, org ID, and project ID are secrets in the `production` GitHub Environment. The container that the tests ran against and the Vercel build are two separate builds of the same commit.
 

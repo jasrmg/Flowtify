@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { collection, query, onSnapshot } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { getDb } from "../lib/firebase";
 
 export const useMonthlyReports = (monthsToShow = 6) => {
   const [monthlyData, setMonthlyData] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const reportsQuery = query(collection(db, "reports"));
+    const reportsQuery = query(collection(getDb(), "reports"));
 
     const unsubscribe = onSnapshot(
       reportsQuery,

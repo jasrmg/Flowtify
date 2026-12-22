@@ -1,5 +1,5 @@
 import { formatDistanceToNow } from "date-fns";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 import {
   collection,
   addDoc,
@@ -116,7 +116,7 @@ export async function createReportStatusNotification({
   rejectionReason = "",
 }) {
   try {
-    const notificationsRef = collection(db, "notifications");
+    const notificationsRef = collection(getDb(), "notifications");
 
     let title,
       body = "";
@@ -163,7 +163,7 @@ export async function notifyAdminsNewReport({
 }) {
   try {
     // 1. Get all admin users from Firestore
-    const usersRef = collection(db, "users");
+    const usersRef = collection(getDb(), "users");
     const adminsQuery = query(usersRef, where("role", "==", "admin"));
     const adminsSnapshot = await getDocs(adminsQuery);
 
@@ -173,7 +173,7 @@ export async function notifyAdminsNewReport({
     }
 
     // 2. Create notification for each admin
-    const notificationsRef = collection(db, "notifications");
+    const notificationsRef = collection(getDb(), "notifications");
     const notificationPromises = [];
 
     const submitterName =

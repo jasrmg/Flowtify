@@ -14,7 +14,7 @@ import {
   updateDoc,
   serverTimestamp,
 } from "firebase/firestore";
-import { auth, db } from "../lib/firebase";
+import { ensureAuth, getDb } from "../lib/firebase";
 import { useRouter } from "next/navigation";
 import { logSystemAction } from "@/utils/systemLogger";
 
@@ -33,6 +33,11 @@ export function AuthProvider({ children }) {
   // Login function
   async function login(email, password) {
     try {
+      const auth = await ensureAuth();
+      if (!auth) {
+        return { success: false, error: "Sign-in is not configured." };
+      }
+      const db = getDb();
       const userCredential = await signInWithEmailAndPassword(
         auth,
         email,
@@ -79,6 +84,11 @@ export function AuthProvider({ children }) {
 
   async function signup(email, password, firstName, lastName) {
     try {
+      const auth = await ensureAuth();
+      if (!auth) {
+        return { success: false, error: "Sign-in is not configured." };
+      }
+      const db = getDb();
       // 1. Create Firebase Auth account createUserWithEmailAndPassword
       const userCredential = await createUserWithEmailAndPassword(
         auth,
@@ -154,7 +164,8 @@ export function AuthProvider({ children }) {
         });
       }
 
-      await signOut(auth);
+      const auth = await ensureAuth();
+      if (auth) await signOut(auth);
       setCurrentUser(null);
       setUserRole(null);
       router.push("/auth");
@@ -166,8 +177,9 @@ export function AuthProvider({ children }) {
   // refresh user data function
   async function refreshUser() {
     try {
-      if (auth.currentUser) {
-        const userDoc = await getDoc(doc(db, "users", auth.currentUser.uid));
+      const auth = await ensureAuth();
+      if (auth?.currentUser) {
+        const userDoc = await getDoc(doc(getDb(), "users", auth.currentUser.uid));
         if (userDoc.exists()) {
           const userData = userDoc.data();
           setCurrentUser({ ...auth.currentUser, ...userData });
@@ -180,24 +192,36 @@ export function AuthProvider({ children }) {
   }
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        // User is signed in
-        const userDoc = await getDoc(doc(db, "users", user.uid));
-        if (userDoc.exists()) {
-          const userData = userDoc.data();
-          setCurrentUser({ ...user, ...userData });
-          setUserRole(userData.role);
-        }
-      } else {
-        // User is signed out
-        setCurrentUser(null);
-        setUserRole(null);
+    let unsubscribe = () => {};
+    let active = true;
+
+    ensureAuth().then((auth) => {
+      if (!active) return;
+      if (!auth) {
+        setLoading(false);
+        return;
       }
-      setLoading(false);
+
+      unsubscribe = onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          const userDoc = await getDoc(doc(getDb(), "users", user.uid));
+          if (userDoc.exists()) {
+            const userData = userDoc.data();
+            setCurrentUser({ ...user, ...userData });
+            setUserRole(userData.role);
+          }
+        } else {
+          setCurrentUser(null);
+          setUserRole(null);
+        }
+        setLoading(false);
+      });
     });
 
-    return unsubscribe;
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
 
   const value = {

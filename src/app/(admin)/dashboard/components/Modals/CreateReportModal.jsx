@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 import { MapPicker } from "./MapPicker";
@@ -143,7 +143,7 @@ export const CreateReportModal = ({
         comments: [],
       };
 
-      const docRef = await addDoc(collection(db, "reports"), reportData);
+      const docRef = await addDoc(collection(getDb(), "reports"), reportData);
 
       // Log the action
       await logSystemAction({

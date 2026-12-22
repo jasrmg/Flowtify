@@ -7,7 +7,7 @@ import {
   onSnapshot,
   orderBy,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 
 /**
  * Hook for fetching map reports with different query options
@@ -25,7 +25,7 @@ export function useMapReports(queryType = "all") {
       case "pendingAndVerified":
         // Original query - for components that need pending and verified only
         reportsQuery = query(
-          collection(db, "reports"),
+          collection(getDb(), "reports"),
           where("status", "in", ["pending", "verified"]),
           orderBy("createdAt", "desc")
         );
@@ -34,7 +34,7 @@ export function useMapReports(queryType = "all") {
       case "verifiedOnly":
         // Only verified reports
         reportsQuery = query(
-          collection(db, "reports"),
+          collection(getDb(), "reports"),
           where("status", "==", "verified"),
           orderBy("createdAt", "desc")
         );
@@ -44,7 +44,7 @@ export function useMapReports(queryType = "all") {
       default:
         // All reports - filtering by status will happen in the component
         reportsQuery = query(
-          collection(db, "reports"),
+          collection(getDb(), "reports"),
           orderBy("createdAt", "desc")
         );
         break;

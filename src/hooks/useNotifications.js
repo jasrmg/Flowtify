@@ -9,7 +9,7 @@ import {
   updateDoc,
   doc,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 
 export function useNotifications(userId) {
   const [notifications, setNotifications] = useState([]);
@@ -24,7 +24,7 @@ export function useNotifications(userId) {
 
     // Query notifications for this user, ordered by creation time
     const notificationsQuery = query(
-      collection(db, "notifications"),
+      collection(getDb(), "notifications"),
       where("receiverId", "==", userId),
       orderBy("createdAt", "desc")
     );
@@ -58,7 +58,7 @@ export function useNotifications(userId) {
   // Mark notification as read
   const markAsRead = async (notificationId) => {
     try {
-      await updateDoc(doc(db, "notifications", notificationId), {
+      await updateDoc(doc(getDb(), "notifications", notificationId), {
         isRead: true,
       });
     } catch (error) {
@@ -71,7 +71,7 @@ export function useNotifications(userId) {
     try {
       const unreadNotifications = notifications.filter((n) => !n.isRead);
       const promises = unreadNotifications.map((n) =>
-        updateDoc(doc(db, "notifications", n.id), { isRead: true })
+        updateDoc(doc(getDb(), "notifications", n.id), { isRead: true })
       );
       await Promise.all(promises);
     } catch (error) {

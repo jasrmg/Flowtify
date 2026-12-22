@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
-import { auth } from "@/lib/firebase";
+import { currentAuth } from "@/lib/firebase";
 
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -143,7 +143,7 @@ export const UserSidebar = () => {
       <ChangePasswordModal
         isOpen={isChangePasswordOpen}
         onClose={() => setIsChangePasswordOpen(false)}
-        user={auth.currentUser}
+        user={currentAuth()?.currentUser ?? null}
       />
     </>
   );

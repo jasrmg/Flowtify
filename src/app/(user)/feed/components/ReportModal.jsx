@@ -5,7 +5,7 @@ import { MapPicker } from "./MapPicker";
 import Image from "next/image";
 
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 import { useAuth } from "@/contexts/AuthContext";
 
 import { uploadImagesToCloudinary } from "@/utils/cloudinaryHelpers";
@@ -180,7 +180,7 @@ export const ReportModal = ({ isOpen, onClose }) => {
       };
 
       // Save to Firestore
-      const docRef = await addDoc(collection(db, "reports"), reportData);
+      const docRef = await addDoc(collection(getDb(), "reports"), reportData);
 
       // Notify all admins about the new report
       await notifyAdminsNewReport({

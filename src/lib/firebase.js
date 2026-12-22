@@ -1,25 +1,46 @@
 import { initializeApp, getApps } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
+import { clientConfig } from "./publicConfig";
 
-const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-};
+let firebaseApp;
+let authInstance;
 
-// Initialize Firebase app only once
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApps()[0];
+function app() {
+  if (firebaseApp) return firebaseApp;
 
-// Firestore can be used server-side safely
-export const db = getFirestore(app);
+  const existing = getApps()[0];
+  if (existing) {
+    firebaseApp = existing;
+    return firebaseApp;
+  }
 
-// Auth should only be used client-side
-let auth;
-if (typeof window !== "undefined") {
-  const { getAuth } = await import("firebase/auth");
-  auth = getAuth(app);
+  const config = clientConfig().firebase;
+  if (!config?.apiKey || !config?.projectId) return null;
+
+  firebaseApp = initializeApp(config);
+  return firebaseApp;
 }
-export { auth };
+
+export function getDb() {
+  const firebase = app();
+  if (!firebase) {
+    throw new Error("Firebase is not configured");
+  }
+  return getFirestore(firebase);
+}
+
+export function currentAuth() {
+  return authInstance;
+}
+
+export async function ensureAuth() {
+  if (authInstance) return authInstance;
+  if (typeof window === "undefined") return null;
+
+  const firebase = app();
+  if (!firebase) return null;
+
+  const { getAuth } = await import("firebase/auth");
+  authInstance = getAuth(firebase);
+  return authInstance;
+}
