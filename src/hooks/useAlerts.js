@@ -62,7 +62,7 @@ export function useAlerts(activeOnly = true) {
       const newAlert = {
         ...alertData,
         createdBy: userId,
-        timestamp: Timestamp.now(),
+        timestamp: serverTimestamp(),
         isActive: true,
       };
 

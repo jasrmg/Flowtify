@@ -15,6 +15,7 @@ import {
   updateDoc,
   doc,
   Timestamp,
+  serverTimestamp,
 } from "firebase/firestore";
 import { getDb } from "../lib/firebase";
 
@@ -67,7 +68,7 @@ export function useEmergencyHotlines(activeOnly = true) {
         contactNumber: hotlineData.contactNumber,
         description: hotlineData.description,
         addedBy: userId,
-        createdAt: Timestamp.now(),
+        createdAt: serverTimestamp(),
         isActive: true,
       };
 

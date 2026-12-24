@@ -4,11 +4,12 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
 
 export function ProtectedRoute({ children, allowedRoles = [] }) {
-  const { currentUser, userRole, loading } = useAuth();
+  const { currentUser, userRole, profileLoading, loading } = useAuth();
   const router = useRouter();
+  const waitingForProfile = profileLoading && !currentUser;
 
   useEffect(() => {
-    if (!loading) {
+    if (!loading && !waitingForProfile) {
       if (!currentUser) {
         router.push("/auth");
       } else if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
@@ -20,9 +21,9 @@ export function ProtectedRoute({ children, allowedRoles = [] }) {
         }
       }
     }
-  }, [currentUser, userRole, loading, router, allowedRoles]);
+  }, [currentUser, userRole, loading, waitingForProfile, router, allowedRoles]);
 
-  if (loading) {
+  if (loading || waitingForProfile) {
     return (
       <div
         style={{

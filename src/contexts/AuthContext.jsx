@@ -24,9 +24,20 @@ export function useAuth() {
   return useContext(AuthContext);
 }
 
+// waits briefly because signup writes the user document after Auth already signed in
+async function readUserProfile(uid, attempts = 8) {
+  for (let i = 0; i < attempts; i += 1) {
+    const userDoc = await getDoc(doc(getDb(), "users", uid));
+    if (userDoc.exists()) return userDoc.data();
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  return null;
+}
+
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
   const [userRole, setUserRole] = useState(null);
+  const [profileLoading, setProfileLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
@@ -44,11 +55,14 @@ export function AuthProvider({ children }) {
         password
       );
       const user = userCredential.user;
+      setProfileLoading(true);
 
       // Get user role from Firestore
-      const userDoc = await getDoc(doc(db, "users", user.uid));
-      if (userDoc.exists()) {
-        const userData = userDoc.data();
+      const userData = await readUserProfile(user.uid);
+      if (userData) {
+        setCurrentUser({ ...user, ...userData });
+        setUserRole(userData.role);
+        setProfileLoading(false);
 
         // Update last login
         await updateDoc(doc(db, "users", user.uid), {
@@ -78,6 +92,7 @@ export function AuthProvider({ children }) {
       }
     } catch (error) {
       console.error("Login error:", error);
+      setProfileLoading(false);
       return { success: false, error: error.message };
     }
   }
@@ -96,6 +111,7 @@ export function AuthProvider({ children }) {
         password
       );
       const user = userCredential.user;
+      setProfileLoading(true);
 
       // 2. Update Firebase Auth profile with display name
       await updateProfile(user, {
@@ -124,9 +140,17 @@ export function AuthProvider({ children }) {
         userRole: "resident",
       });
 
+      const userData = await readUserProfile(user.uid);
+      if (userData) {
+        setCurrentUser({ ...user, ...userData });
+        setUserRole(userData.role);
+      }
+      setProfileLoading(false);
+
       return { success: true };
     } catch (error) {
       console.error("Signup error:", error);
+      setProfileLoading(false);
 
       // Handle specific Firebase errors
       let errorMessage = "Failed to create account. Please try again.";
@@ -168,6 +192,7 @@ export function AuthProvider({ children }) {
       if (auth) await signOut(auth);
       setCurrentUser(null);
       setUserRole(null);
+      setProfileLoading(false);
       router.push("/auth");
     } catch (error) {
       console.error("Logout error:", error);
@@ -179,9 +204,8 @@ export function AuthProvider({ children }) {
     try {
       const auth = await ensureAuth();
       if (auth?.currentUser) {
-        const userDoc = await getDoc(doc(getDb(), "users", auth.currentUser.uid));
-        if (userDoc.exists()) {
-          const userData = userDoc.data();
+        const userData = await readUserProfile(auth.currentUser.uid);
+        if (userData) {
           setCurrentUser({ ...auth.currentUser, ...userData });
           setUserRole(userData.role);
         }
@@ -204,15 +228,17 @@ export function AuthProvider({ children }) {
 
       unsubscribe = onAuthStateChanged(auth, async (user) => {
         if (user) {
-          const userDoc = await getDoc(doc(getDb(), "users", user.uid));
-          if (userDoc.exists()) {
-            const userData = userDoc.data();
+          setProfileLoading(true);
+          const userData = await readUserProfile(user.uid);
+          if (userData) {
             setCurrentUser({ ...user, ...userData });
             setUserRole(userData.role);
           }
+          setProfileLoading(false);
         } else {
           setCurrentUser(null);
           setUserRole(null);
+          setProfileLoading(false);
         }
         setLoading(false);
       });
@@ -227,6 +253,7 @@ export function AuthProvider({ children }) {
   const value = {
     currentUser,
     userRole,
+    profileLoading,
     login,
     logout,
     signup,
