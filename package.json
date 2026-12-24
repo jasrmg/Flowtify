@@ -12,12 +12,12 @@
   },
   "dependencies": {
     "@prometheus-io/client": "^0.16.1",
-    "cloudinary": "^2.8.0",
+    "cloudinary": "^2.12.0",
     "date-fns": "^4.1.0",
     "firebase": "^12.5.0",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-leaflet": "^5.0.0"
