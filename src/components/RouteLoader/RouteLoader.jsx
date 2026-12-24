@@ -9,60 +9,51 @@ export default function RouteLoader() {
   const [shouldRender, setShouldRender] = useState(false);
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const search = searchParams?.toString() ?? "";
   const prevPathname = useRef(pathname);
-  const prevSearchParams = useRef(searchParams?.toString());
+  const prevSearchParams = useRef(search);
   const timersRef = useRef({ raf: null, hide: null, remove: null });
 
+  const clearTimers = () => {
+    if (timersRef.current.raf) cancelAnimationFrame(timersRef.current.raf);
+    if (timersRef.current.hide) clearTimeout(timersRef.current.hide);
+    if (timersRef.current.remove) clearTimeout(timersRef.current.remove);
+    timersRef.current = { raf: null, hide: null, remove: null };
+  };
+
   useEffect(() => {
-    const currentSearch = searchParams?.toString();
     const pathChanged = prevPathname.current !== pathname;
-    const searchChanged = prevSearchParams.current !== currentSearch;
+    const searchChanged = prevSearchParams.current !== search;
 
-    // Only show loader if route actually changed
+    // only show loader if route actually changed
     if (pathChanged || searchChanged) {
-      // Clear any existing timers first
-      if (timersRef.current.raf) cancelAnimationFrame(timersRef.current.raf);
-      if (timersRef.current.hide) clearTimeout(timersRef.current.hide);
-      if (timersRef.current.remove) clearTimeout(timersRef.current.remove);
+      clearTimers();
 
-      // Show loader
+      // show loader
       timersRef.current.raf = requestAnimationFrame(() => {
         setShouldRender(true);
         setIsLoading(true);
       });
 
-      // CRITICAL: Always hide loader after timeout, no matter what
+      // always hide loader after timeout, no matter what
       timersRef.current.hide = setTimeout(() => {
         setIsLoading(false);
       }, 600);
 
-      // CRITICAL: Always remove from DOM, no matter what
+      // always remove from DOM, no matter what
       timersRef.current.remove = setTimeout(() => {
         setShouldRender(false);
       }, 800);
 
-      // Update refs
       prevPathname.current = pathname;
-      prevSearchParams.current = currentSearch;
+      prevSearchParams.current = search;
     }
+  }, [pathname, search]);
 
-    // Cleanup on unmount or when dependencies change
-    return () => {
-      if (timersRef.current.raf) cancelAnimationFrame(timersRef.current.raf);
-      if (timersRef.current.hide) clearTimeout(timersRef.current.hide);
-      if (timersRef.current.remove) clearTimeout(timersRef.current.remove);
-    };
-  }, [pathname, searchParams]);
-
-  // Force cleanup on unmount (when user logs out)
+  // force cleanup on unmount (when user logs out)
   useEffect(() => {
     return () => {
-      // Ensure loader is fully cleaned up when component unmounts
-      setShouldRender(false);
-      setIsLoading(false);
-      if (timersRef.current.raf) cancelAnimationFrame(timersRef.current.raf);
-      if (timersRef.current.hide) clearTimeout(timersRef.current.hide);
-      if (timersRef.current.remove) clearTimeout(timersRef.current.remove);
+      clearTimers();
     };
   }, []);
 

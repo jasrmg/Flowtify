@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return signedIn() && userData().role == 'admin';
+    }
+
+    function isResident() {
+      return signedIn() && userData().role == 'resident';
+    }
+
+    function receiverIsAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.resource.data.receiverId)).data.role == 'admin';
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn();
+
+      allow create: if request.auth.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'resident'
+        && request.resource.data.avatarUrl == ''
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.lastLogin == request.time
+        && request.resource.data.keys().hasOnly([
+          'uid', 'email', 'firstName', 'lastName', 'role', 'avatarUrl', 'createdAt', 'lastLogin'
+        ]);
+
+      allow update: if request.auth.uid == userId
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'firstName', 'lastName', 'avatarUrl', 'lastLogin'
+        ]);
+
+      allow delete: if false;
+    }
+
+    match /reports/{reportId} {
+      // resident map still loads every report, so signed-in users can read pending ones
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() < 2000
+        && request.resource.data.severity in ['low', 'moderate', 'high', 'severe']
+        && request.resource.data.location is map
+        && request.resource.data.photoUrl is list
+        && request.resource.data.photoUrl.size() <= 6
+        && (
+          (isResident()
+            && request.resource.data.status == 'pending'
+            && request.resource.data.verifiedBy == null
+            && request.resource.data.verifiedAt == null
+            && request.resource.data.keys().hasOnly([
+              'userId', 'description', 'severity', 'location', 'geohash', 'photoUrl',
+              'status', 'createdAt', 'verifiedAt', 'verifiedBy', 'resolvedAt', 'resolvedBy',
+              'rejectedAt', 'rejectedBy', 'rejectionReason', 'comments'
+            ]))
+          || (isAdmin()
+            && request.resource.data.status == 'verified'
+            && request.resource.data.verifiedBy == request.auth.uid
+            && request.resource.data.verifiedAt == request.time
+            && request.resource.data.keys().hasOnly([
+              'userId', 'description', 'severity', 'location', 'geohash', 'photoUrl',
+              'status', 'createdAt', 'verifiedAt', 'verifiedBy',
+              'rejectedAt', 'rejectedBy', 'rejectionReason', 'comments'
+            ]))
+        );
+
+      allow update: if isAdmin()
+        && request.resource.data.status in ['verified', 'rejected', 'resolved']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'verifiedAt', 'verifiedBy', 'rejectedAt', 'rejectedBy',
+          'rejectionReason', 'resolvedAt', 'resolvedBy'
+        ]);
+
+      allow delete: if isAdmin();
+    }
+
+    match /alerts/{alertId} {
+      allow read: if signedIn();
+
+      allow create: if isAdmin()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.isActive == true
+        && request.resource.data.timestamp == request.time
+        && request.resource.data.severity in ['low', 'moderate', 'high', 'critical']
+        && request.resource.data.keys().hasOnly([
+          'title', 'location', 'severity', 'message', 'createdBy', 'timestamp', 'isActive'
+        ]);
+
+      allow update: if isAdmin()
+        && request.resource.data.isActive == false
+        && request.resource.data.deactivatedBy == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'isActive', 'deactivatedAt', 'deactivatedBy'
+        ]);
+
+      allow delete: if false;
+    }
+
+    match /emergencyHotlines/{hotlineId} {
+      allow read: if signedIn();
+
+      allow create: if isAdmin()
+        && request.resource.data.addedBy == request.auth.uid
+        && request.resource.data.isActive == true
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'agencyName', 'contactNumber', 'description', 'addedBy', 'createdAt', 'isActive'
+        ]);
+
+      allow update: if isAdmin() && (
+        (request.resource.data.updatedBy == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'agencyName', 'contactNumber', 'description', 'updatedAt', 'updatedBy'
+          ]))
+        || (request.resource.data.isActive == false
+          && request.resource.data.deactivatedBy == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'isActive', 'deactivatedAt', 'deactivatedBy'
+          ]))
+      );
+
+      allow delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && resource.data.receiverId == request.auth.uid;
+
+      allow create: if signedIn()
+        && request.resource.data.isRead == false
+        && request.resource.data.type == 'report'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'title', 'body', 'type', 'reportId', 'receiverId', 'isRead',
+          'createdAt', 'submittedBy', 'severity'
+        ])
+        && (isAdmin() || receiverIsAdmin());
+
+      allow update: if signedIn()
+        && resource.data.receiverId == request.auth.uid
+        && request.resource.data.isRead == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+
+      allow delete: if false;
+    }
+
+    match /systemLogs/{logId} {
+      allow read: if isAdmin();
+
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.userRole == userData().role
+        && request.resource.data.timestamp == request.time
+        && request.resource.data.keys().hasOnly([
+          'action', 'description', 'targetCollection', 'targetId', 'userId', 'userRole', 'timestamp'
+        ]);
+
+      allow update, delete: if false;
+    }
+  }
+}

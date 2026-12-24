@@ -1,4 +1,4 @@
-import { collection, addDoc, Timestamp } from "firebase/firestore";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { getDb } from "../lib/firebase";
 
 /**
@@ -29,7 +29,7 @@ export const logSystemAction = async (logData) => {
       targetId,
       userId,
       userRole,
-      timestamp: Timestamp.now(),
+      timestamp: serverTimestamp(),
     });
 
     return { success: true };
