@@ -33,7 +33,7 @@ jobs:
     name: Apply preview
     needs: validate
     if: ${{ github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository && needs.validate.result == 'success' }}
-    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@feat/flowtify-preview
+    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@cc9cc4d42abe6cbb673ea40b1eb25301782f66d0 # v1.6.0
     with:
       run_azure: false
       preview_action: apply
@@ -45,7 +45,7 @@ jobs:
   remove:
     name: Remove preview
     if: ${{ github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository }}
-    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@feat/flowtify-preview
+    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@cc9cc4d42abe6cbb673ea40b1eb25301782f66d0 # v1.6.0
     with:
       run_azure: false
       preview_action: destroy
@@ -56,7 +56,7 @@ jobs:
   cleanup:
     name: Remove leftover previews
     if: ${{ github.event_name == 'schedule' }}
-    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@feat/flowtify-preview
+    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@cc9cc4d42abe6cbb673ea40b1eb25301782f66d0 # v1.6.0
     with:
       run_azure: false
       preview_action: cleanup
