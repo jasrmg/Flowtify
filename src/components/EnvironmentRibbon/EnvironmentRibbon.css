@@ -22,7 +22,8 @@
   letter-spacing: 0.14em;
 }
 
-.env-ribbon-dev {
+.env-ribbon-dev,
+.env-ribbon-pr {
   background: #0c4a6e;
 }
 

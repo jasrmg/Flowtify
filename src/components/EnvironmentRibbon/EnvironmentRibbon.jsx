@@ -22,9 +22,11 @@ export default function EnvironmentRibbon() {
 
   if (!label) return null;
 
+  const tone = label.startsWith("PR") ? "pr" : label.toLowerCase();
+
   return (
     <div id="env-ribbon" className="env-ribbon" data-environment={label}>
-      <span className={`env-ribbon-label env-ribbon-${label.toLowerCase()}`}>
+      <span className={`env-ribbon-label env-ribbon-${tone}`}>
         {label}
       </span>
     </div>

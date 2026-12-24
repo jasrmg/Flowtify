@@ -4,6 +4,15 @@ const { test, expect } = require("@playwright/test");
 
 const LABELS = { dev: "DEV", qat: "QAT", uat: "UAT" };
 
+function expectedLabel() {
+  const name = (process.env.ENVIRONMENT || "").trim().toLowerCase();
+  if (name === "preview") {
+    const number = (process.env.PREVIEW_PR || "").trim();
+    return number ? `PR ${number}` : "PR";
+  }
+  return LABELS[name];
+}
+
 test.describe("public pages", () => {
   test("landing page loads", async ({ page }) => {
     await page.goto("/");
@@ -77,7 +86,7 @@ test.describe("public pages", () => {
   }
 
   test("environment ribbon matches ENVIRONMENT", async ({ page }) => {
-    const label = LABELS[(process.env.ENVIRONMENT || "").trim().toLowerCase()];
+    const label = expectedLabel();
 
     const answered = page.waitForResponse("**/api/environment");
     await page.goto("/");
