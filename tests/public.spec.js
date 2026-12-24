@@ -85,6 +85,24 @@ test.describe("public pages", () => {
     });
   }
 
+  test("health endpoint reports ok", async ({ request }) => {
+    const response = await request.get("/health");
+
+    expect(response.status()).toBe(200);
+    await expect(response.json()).resolves.toEqual({ status: "ok" });
+  });
+
+  test("metrics endpoint returns Prometheus text", async ({ request }) => {
+    await request.get("/health");
+    const response = await request.get("/metrics");
+    const body = await response.text();
+
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("text/plain");
+    expect(body).toContain('http_requests_total{method="GET",path="/health",status="200"}');
+    expect(body).toContain("flowtify_up 1");
+  });
+
   test("environment ribbon matches ENVIRONMENT", async ({ page }) => {
     const label = expectedLabel();
 

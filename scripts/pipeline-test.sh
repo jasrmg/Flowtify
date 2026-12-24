@@ -19,7 +19,7 @@ trap cleanup EXIT
 
 ready=0
 for _ in $(seq 1 60); do
-  if curl -fsS http://127.0.0.1:3000/ >/dev/null 2>&1; then
+  if curl -fsS http://127.0.0.1:3000/health >/dev/null 2>&1; then
     ready=1
     break
   fi
@@ -33,6 +33,7 @@ if [ "$ready" -ne 1 ]; then
 fi
 
 npm ci
+npm test
 if [ "$(uname -s)" = "Linux" ]; then
   npx playwright install --with-deps chromium
 else
