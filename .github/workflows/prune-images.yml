@@ -13,7 +13,7 @@ permissions:
 jobs:
   prune:
     name: Prune
-    uses: jasrmg/Sirius/.github/workflows/pipeline-prune.yml@682347186fe066a1226e8680dbd7b0a067dc8cc7 # v1.1.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-prune.yml@cc9cc4d42abe6cbb673ea40b1eb25301782f66d0 # v1.6.0
     with:
       image_name: flowtify
       keep: 10
