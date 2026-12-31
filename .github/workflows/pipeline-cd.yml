@@ -1,32 +1,28 @@
-# deploys a main-build digest to uat or prod, unused until flowtify has an image host
+# deploys a main-build digest to the azure dev environment
 
 name: CD
-run-name: deploy ${{ inputs.environment }}
+run-name: deploy dev
 
 on:
   workflow_dispatch:
     inputs:
-      environment:
-        type: choice
-        options: [uat, prod]
       image_digest:
         description: sha256 and 64 hex characters
         required: true
-      deploy_command:
-        description: Command that deploys IMAGE
-        required: true
-        default: echo "flowtify has no image host yet" >&2; exit 1
 
 permissions:
   contents: read
   packages: read
+  id-token: write
 
 jobs:
   deploy:
-    uses: jasrmg/Sirius/.github/workflows/pipeline-cd.yml@682347186fe066a1226e8680dbd7b0a067dc8cc7 # v1.1.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-cd.yml@02635b4b2c35b41df9f2dddd581330209e36e122 # v1.8.0
     with:
       image_name: flowtify
-      environment: ${{ inputs.environment }}
+      environment: dev
       image_digest: ${{ inputs.image_digest }}
-      deploy_command: ${{ inputs.deploy_command }}
+      azure_login: true
+      deploy_secrets: FIREBASE_API_KEY,FIREBASE_AUTH_DOMAIN,FIREBASE_PROJECT_ID,FIREBASE_STORAGE_BUCKET,FIREBASE_MESSAGING_SENDER_ID,FIREBASE_APP_ID,CLOUDINARY_UPLOAD_PRESET,CLOUDINARY_CLOUD_NAME,OPENWEATHER_API_KEY
+      deploy_command: bash scripts/deploy-azure.sh
     secrets: inherit
