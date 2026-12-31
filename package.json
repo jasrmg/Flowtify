@@ -14,7 +14,7 @@
     "@prometheus-io/client": "^0.16.1",
     "cloudinary": "^2.8.0",
     "date-fns": "^4.1.0",
-    "firebase": "^12.5.0",
+    "firebase": "^13.5.1",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3",
     "next": "16.5.1",
