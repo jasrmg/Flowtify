@@ -13,6 +13,7 @@ on:
 permissions:
   contents: read
   packages: write
+  actions: write
   id-token: write
   pull-requests: write
 
@@ -20,7 +21,7 @@ jobs:
   validate:
     name: Validate
     if: ${{ github.event_name == 'pull_request' && github.event.action != 'closed' }}
-    uses: jasrmg/Sirius/.github/workflows/pipeline-validation.yml@682347186fe066a1226e8680dbd7b0a067dc8cc7 # v1.1.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-validation.yml@0ced308927f45edc8cf892b5c463d0bbc1cbb305 # v1.9.0
     with:
       image_name: flowtify
       environment: dev
@@ -33,9 +34,10 @@ jobs:
     name: Apply preview
     needs: validate
     if: ${{ github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository && needs.validate.result == 'success' }}
-    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@cc9cc4d42abe6cbb673ea40b1eb25301782f66d0 # v1.6.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@0ced308927f45edc8cf892b5c463d0bbc1cbb305 # v1.9.0
     with:
-      run_azure: false
+      run_azure: true
+      preview_environment: Preview
       preview_action: apply
       image: ${{ needs.validate.outputs.image }}
       pull_request_number: ${{ github.event.pull_request.number }}
@@ -45,9 +47,10 @@ jobs:
   remove:
     name: Remove preview
     if: ${{ github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository }}
-    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@cc9cc4d42abe6cbb673ea40b1eb25301782f66d0 # v1.6.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@0ced308927f45edc8cf892b5c463d0bbc1cbb305 # v1.9.0
     with:
-      run_azure: false
+      run_azure: true
+      preview_environment: Preview
       preview_action: destroy
       pull_request_number: ${{ github.event.pull_request.number }}
       tf_var_secrets: firebase_api_key,firebase_auth_domain,firebase_project_id,firebase_storage_bucket,firebase_messaging_sender_id,firebase_app_id,cloudinary_upload_preset,cloudinary_cloud_name,openweather_api_key,state_resource_group,state_storage_account
@@ -56,9 +59,10 @@ jobs:
   cleanup:
     name: Remove leftover previews
     if: ${{ github.event_name == 'schedule' }}
-    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@cc9cc4d42abe6cbb673ea40b1eb25301782f66d0 # v1.6.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@0ced308927f45edc8cf892b5c463d0bbc1cbb305 # v1.9.0
     with:
-      run_azure: false
+      run_azure: true
+      preview_environment: Preview
       preview_action: cleanup
       tf_var_secrets: firebase_api_key,firebase_auth_domain,firebase_project_id,firebase_storage_bucket,firebase_messaging_sender_id,firebase_app_id,cloudinary_upload_preset,cloudinary_cloud_name,openweather_api_key,state_resource_group,state_storage_account
     secrets: inherit

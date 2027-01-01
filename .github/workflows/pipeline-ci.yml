@@ -10,10 +10,11 @@ on:
 permissions:
   contents: write
   packages: write
+  actions: write
 
 jobs:
   ci:
-    uses: jasrmg/Sirius/.github/workflows/pipeline-ci.yml@682347186fe066a1226e8680dbd7b0a067dc8cc7 # v1.1.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-ci.yml@0ced308927f45edc8cf892b5c463d0bbc1cbb305 # v1.9.0
     with:
       image_name: flowtify
       environment: qat
