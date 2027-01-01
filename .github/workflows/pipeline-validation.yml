@@ -9,6 +9,7 @@ on:
     branches: [main]
   schedule:
     - cron: "17 3 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -58,7 +59,7 @@ jobs:
 
   cleanup:
     name: Remove leftover previews
-    if: ${{ github.event_name == 'schedule' }}
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     uses: jasrmg/Sirius/.github/workflows/pipeline-preview.yml@b49a5fe8acefa3a3dfc1b2817cce41406909d961 # v1.9.1
     with:
       run_azure: true
