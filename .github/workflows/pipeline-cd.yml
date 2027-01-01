@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: jasrmg/Sirius/.github/workflows/pipeline-cd.yml@0ced308927f45edc8cf892b5c463d0bbc1cbb305 # v1.9.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-cd.yml@b49a5fe8acefa3a3dfc1b2817cce41406909d961 # v1.9.1
     with:
       image_name: flowtify
       environment: dev
